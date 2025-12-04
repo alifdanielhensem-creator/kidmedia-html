@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATA Access: ASK T3</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Futuristik (Orbitron & Rajdhani) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Latar Belakang Digital -->
+    <div class="cyber-grid"></div>
+    <div class="scanline"></div>
+
+    <!-- Interface Utama (HUD) -->
+    <div class="hud-container">
+        
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="agent-profile">
+                <div class="avatar-circle">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Ejen" alt="Avatar">
+                </div>
+                <div class="agent-info">
+                    <span class="label">EJEN PELAJAR</span>
+                    <span class="status">ONLINE</span>
+                </div>
+            </div>
+            <div class="logo-center">M.A.T.A <span class="blink">SYSTEM</span></div>
+            <div class="xp-module">
+                <span>SYNC RATE:</span>
+                <div class="xp-bar-bg"><div id="xpBar" class="xp-bar-fill">0%</div></div>
+            </div>
+        </header>
+
+        <!-- Navigasi Sisi (Macam Menu Game) -->
+        <nav class="side-nav">
+            <button onclick="switchTab('home')" class="nav-btn active" data-text="UTAMA">🏠 UTAMA</button>
+            <button onclick="switchTab('intel')" class="nav-btn" data-text="INTEL">📂 INTEL</button>
+            <button onclick="switchTab('training')" class="nav-btn" data-text="LATIHAN">⚔️ LATIHAN</button>
+        </nav>
+
+        <!-- KANDUNGAN UTAMA -->
+        <main id="mainContent">
+            
+            <!-- 1. HALAMAN UTAMA (DASHBOARD) -->
+            <section id="home" class="panel active">
+                <div class="iris-wrapper">
+                    <!-- I.R.I.S CSS (Mata Bergerak) -->
+                    <div class="iris-container">
+                        <div class="iris-ring outer"></div>
+                        <div class="iris-ring middle"></div>
+                        <div class="iris-core">
+                            <div class="pupil" id="eyePupil"></div>
+                        </div>
+                    </div>
+                    <h1 class="glitch-text" data-text="MISI KOD ARAHAN">MISI KOD ARAHAN</h1>
+                    <p class="subtitle">SISTEM PYTHON DIAKTIFKAN. SILA PILIH MODUL.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="holo-card" onclick="switchTab('intel')">
+                        <h3>📁 AKSES DATA</h3>
+                        <p>Pelajari sintaks & fungsi.</p>
+                    </div>
+                    <div class="holo-card alert" onclick="switchTab('training')">
+                        <h3>⚠️ SIMULASI TEMPUR</h3>
+                        <p>Uji kemahiran koding.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. HALAMAN INTEL (NOTA) -->
+            <section id="intel" class="panel hidden">
+                <h2 class="panel-title">INTEL MISI: PYTHON</h2>
+                
+                <div class="info-stream">
+                    <!-- Data Block 1 -->
+                    <div class="data-block">
+                        <div class="block-header">
+                            <span class="code-icon">01</span> FUNGSI (FUNCTION)
+                        </div>
+                        <div class="block-content">
+                            <p>Satu blok kod yang hanya berjalan apabila dipanggil. Digunakan untuk tugas berulang.</p>
+                            <div class="code-display">
+                                <span class="kwd">def</span> <span class="func">serangan_iris</span>():<br>
+                                &nbsp;&nbsp;<span class="kwd">print</span>(<span class="str">"Tembakan Plasma!"</span>)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Block 2 -->
+                    <div class="data-block">
+                        <div class="block-header">
+                            <span class="code-icon">02</span> PENGESANAN RALAT
+                        </div>
+                        <div class="block-content">
+                            <ul class="tech-list">
+                                <li><strong style="color:#ff4757">RALAT SINTAKS:</strong> Kesalahan ejaan (Typo).</li>
+                                <li><strong style="color:#ffa502">RALAT MASA LARIAN:</strong> Program crash tiba-tiba.</li>
+                                <li><strong style="color:#2ed573">RALAT LOGIK:</strong> Jawapan salah, tiada error message.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Nota Rahsia -->
+                    <div class="data-block secret">
+                        <div class="block-header">PEMBOLEHUBAH RAHSIA</div>
+                        <input type="text" id="secretInput" class="tech-input" placeholder="Masukkan kod nota...">
+                        <button onclick="saveIntel()" class="tech-btn">SIMPAN DATA</button>
+                        <div id="intelOutput" class="output-log"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. HALAMAN LATIHAN (GAME) -->
+            <section id="training" class="panel hidden">
+                <h2 class="panel-title">SIMULASI TEMPUR MAYA</h2>
+                <div class="score-display">SKOR: <span id="currentScore">0</span></div>
+
+                <div class="battle-arena">
+                    <!-- Soalan 1 -->
+                    <div class="enemy-card">
+                        <div class="enemy-hud">SASARAN 01</div>
+                        <p>Apakah keyword untuk membina fungsi?</p>
+                        <div class="options-grid">
+                            <button onclick="attack(this, true)" class="opt-btn">def</button>
+                            <button onclick="attack(this, false)" class="opt-btn">func</button>
+                        </div>
+                    </div>
+
+                    <!-- Soalan 2 -->
+                    <div class="enemy-card">
+                        <div class="enemy-hud">SASARAN 02</div>
+                        <p>Output untuk <code>type(10)</code>?</p>
+                        <div class="options-grid">
+                            <button onclick="attack(this, false)" class="opt-btn">&lt;float&gt;</button>
+                            <button onclick="attack(this, true)" class="opt-btn">&lt;int&gt;</button>
+                        </div>
+                    </div>
+                    
+                     <!-- Soalan 3 -->
+                     <div class="enemy-card">
+                        <div class="enemy-hud">SASARAN 03</div>
+                        <p>Ralat jika tersalah formula kiraan?</p>
+                        <div class="options-grid">
+                            <button onclick="attack(this, true)" class="opt-btn">Logik</button>
+                            <button onclick="attack(this, false)" class="opt-btn">Sintaks</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script Kesan Khas -->
+    <script>
+        // 1. IRIS Eye Tracking (Mata ikut mouse)
+        document.addEventListener('mousemove', (e) => {
+            const pupil = document.getElementById('eyePupil');
+            const x = (e.clientX * 100) / window.innerWidth + '%';
+            const y = (e.clientY * 100) / window.innerHeight + '%';
+            
+            pupil.style.left = x;
+            pupil.style.top = y;
+            pupil.style.transform = `translate(-${x}, -${y})`;
+        });
+
+        // 2. Tab Switching
+        function switchTab(tabId) {
+            // Sembunyikan semua panel
+            document.querySelectorAll('.panel').forEach(p => {
+                p.classList.remove('active');
+                p.classList.add('hidden');
+            });
+            // Tunjukkan panel dipilih dengan animasi
+            const target = document.getElementById(tabId);
+            target.classList.remove('hidden');
+            setTimeout(() => target.classList.add('active'), 50);
+
+            // Update butang nav
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // 3. Logic Simpan Data (Nota)
+        function saveIntel() {
+            const input = document.getElementById('secretInput');
+            const log = document.getElementById('intelOutput');
+            if(input.value) {
+                log.innerHTML += `<div class="log-entry">> DATA DISIMPAN: ${input.value}</div>`;
+                input.value = "";
+            }
+        }
+
+        // 4. Logic Game (Serangan)
+        let score = 0;
+        function attack(btn, isCorrect) {
+            if(btn.parentElement.classList.contains('locked')) return;
+            
+            btn.parentElement.classList.add('locked'); // Kunci soalan
+            
+            if(isCorrect) {
+                btn.style.background = "#2ed573";
+                btn.style.boxShadow = "0 0 15px #2ed573";
+                btn.innerHTML = "SASARAN MUSNAH! 💥";
+                score += 33;
+                if(score > 100) score = 100;
+                document.getElementById('currentScore').innerText = score;
+                document.getElementById('xpBar').style.width = score + "%";
+            } else {
+                btn.style.background = "#ff4757";
+                btn.style.boxShadow = "0 0 15px #ff4757";
+                btn.innerHTML = "MISI GAGAL ❌";
+                // Screen shake effect
+                document.body.style.animation = "shake 0.5s";
+                setTimeout(() => document.body.style.animation = "", 500);
+            }
+        }
+    </script>
+</body>
+</html>
